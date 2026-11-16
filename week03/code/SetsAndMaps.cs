@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Collections.Generic;
 
 public static class SetsAndMaps
 {
@@ -22,7 +23,30 @@ public static class SetsAndMaps
     public static string[] FindPairs(string[] words)
     {
         // TODO Problem 1 - ADD YOUR CODE HERE
-        return [];
+        //First we can create a set will all words 
+        HashSet<string> twoLettersWordSet = new HashSet<string>(words);
+        HashSet<string> seen = new HashSet<string>(); // this to avoid duplicates
+
+        List<string> pairs = new List<string>(); //This list to store the final result pairs
+
+
+        foreach(string word in words)
+        {
+            string reversed = "" + word[1] + word[0];
+            // to get the reversed from each word and then we check if reverse exits
+
+            if (twoLettersWordSet.Contains(reversed) && word != reversed && !seen.Contains(reversed))
+            {
+                pairs.Add(word + " & " + reversed);
+
+                //we mark as seen
+
+                seen.Add(word);
+            }
+        }
+
+        //convert the list to an array and return it
+        return pairs.ToArray();
     }
 
     /// <summary>
@@ -35,19 +59,33 @@ public static class SetsAndMaps
     /// file.
     /// </summary>
     /// <param name="filename">The name of the file to read</param>
-    /// <returns>fixed array of divisors</returns>
+        /// <returns>fixed array of divisors</returns>
     public static Dictionary<string, int> SummarizeDegrees(string filename)
     {
         var degrees = new Dictionary<string, int>();
+        
         foreach (var line in File.ReadLines(filename))
         {
+            // this
             var fields = line.Split(",");
-            // TODO Problem 2 - ADD YOUR CODE HERE
+            
+            // get the degree from the 4th colum, index 3
+            string deg = fields[3];
+
+            if (degrees.ContainsKey(deg))
+            {
+                degrees[deg]++;
+            }
+
+            else
+            {
+                degrees[deg] = 1;
+            }
         }
 
+        // Returning the completed summary dictionary
         return degrees;
     }
-
     /// <summary>
     /// Determine if 'word1' and 'word2' are anagrams.  An anagram
     /// is when the same letters in a word are re-organized into a 
@@ -66,8 +104,43 @@ public static class SetsAndMaps
     /// </summary>
     public static bool IsAnagram(string word1, string word2)
     {
-        // TODO Problem 3 - ADD YOUR CODE HERE
-        return false;
+
+        string w1 = word1.Replace(" ", "").ToLower();
+
+        string w2 = word2.Replace(" ", "").ToLower();
+        
+        if (w1.Length != w2.Length)
+        {
+            return false;
+        }
+
+
+        Dictionary<char, int> counts = new Dictionary<char, int>();
+
+        foreach (char c in w1)
+        {
+            if (counts.ContainsKey(c))
+            {
+                counts[c]++;
+            }
+            else
+            {
+                counts[c] = 1;
+            }
+        }
+
+        foreach (char c in w2)
+        {
+            //
+            if (!counts.ContainsKey(c) || counts[c] == 0)
+            {
+                return false;
+            }
+            
+            counts[c]--;
+        }
+
+        return true;
     }
 
     /// <summary>
@@ -101,6 +174,8 @@ public static class SetsAndMaps
         // on those classes so that the call to Deserialize above works properly.
         // 2. Add code below to create a string out each place a earthquake has happened today and its magitude.
         // 3. Return an array of these string descriptions.
+
+        //some ide
         return [];
     }
 }
