@@ -23,7 +23,7 @@ public class LinkedList : IEnumerable<int>
         {
             newNode.Next = _head; // Connect new node to the previous head
             _head.Prev = newNode; // Connect the previous head to the new node
-            _head = newNode; // Update the head to point to the new node
+            _head = newNode; // Update the head to point to the new node 
         }
     }
 
@@ -33,6 +33,25 @@ public class LinkedList : IEnumerable<int>
     public void InsertTail(int value)
     {
         // TODO Problem 1
+        // Neew node
+
+        Node newNode = new(value);
+
+        if (_tail is null)
+        {
+            _head = newNode;
+            _tail = newNode;
+        }
+
+        else
+        {
+            // Here we connect the new node to the current tail
+            newNode.Prev = _tail;
+            _tail.Next = newNode;
+
+            // Updating the tail to the new node
+            _tail = newNode;
+        }
     }
 
 
@@ -41,9 +60,9 @@ public class LinkedList : IEnumerable<int>
     /// </summary>
     public void RemoveHead()
     {
-        // If the list has only one item in it, then set head and tail 
+       // If the list has only one item in it, then set head and tail 
         // to null resulting in an empty list.  This condition will also
-        // cover an empty list.  Its okay to set to null again.
+        // cover an empty list.  Its okay to set to null again.  
         if (_head == _tail)
         {
             _head = null;
@@ -54,7 +73,7 @@ public class LinkedList : IEnumerable<int>
         else if (_head is not null)
         {
             _head.Next!.Prev = null; // Disconnect the second node from the first node
-            _head = _head.Next; // Update the head to point to the second node
+            _head = _head.Next; // Update the head to point to the second node 
         }
     }
 
@@ -65,13 +84,28 @@ public class LinkedList : IEnumerable<int>
     public void RemoveTail()
     {
         // TODO Problem 2
+
+        if (_head == _tail)
+        {
+            _head = null;
+            _tail = null;
+        }
+
+        else if (_tail is not null)
+        {
+            // This to disconnect the old tail from the previous node
+            _tail.Prev!.Next = null;
+
+            _tail = _tail.Prev;
+        }
     }
+
 
     /// <summary>
     /// Insert 'newValue' after the first occurrence of 'value' in the linked list.
     /// </summary>
     public void InsertAfter(int value, int newValue)
-    {
+    { 
         // Search for the node that matches 'value' by starting at the 
         // head of the list.
         Node? curr = _head;
@@ -109,7 +143,35 @@ public class LinkedList : IEnumerable<int>
     public void Remove(int value)
     {
         // TODO Problem 3
+        Node? curr = _head;
+
+        while (curr is not null)
+        {
+            if (curr.Data == value)
+            {
+                if (curr == _head)
+                {
+                    RemoveHead();
+                }
+
+                else if (curr == _tail)
+                {
+                    RemoveTail();
+                }
+
+                else
+                {
+                    curr.Prev!.Next = curr.Next;
+                    curr.Next!.Prev = curr.Prev;
+                }
+
+                return;
+            }
+
+            curr = curr.Next;
+        }
     }
+
 
     /// <summary>
     /// Search for all instances of 'oldValue' and replace the value to 'newValue'.
@@ -117,7 +179,20 @@ public class LinkedList : IEnumerable<int>
     public void Replace(int oldValue, int newValue)
     {
         // TODO Problem 4
+        Node? curr = _head;
+
+        while (curr is not null)
+        {
+            if (curr.Data == oldValue)
+            {
+                curr.Data = newValue;
+            }
+
+            // 
+            curr = curr.Next;
+        }
     }
+
 
     /// <summary>
     /// Yields all values in the linked list
@@ -145,10 +220,18 @@ public class LinkedList : IEnumerable<int>
     /// Iterate backward through the Linked List
     /// </summary>
     public IEnumerable Reverse()
-    {
+    { 
         // TODO Problem 5
-        yield return 0; // replace this line with the correct yield return statement(s)
+        var curr = _tail;
+
+        while (curr is not null)
+        {
+            yield return curr.Data;
+
+            curr = curr.Prev;
+        }
     }
+
 
     public override string ToString()
     {
