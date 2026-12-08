@@ -81,6 +81,17 @@ public class BinarySearchTree : IEnumerable<int>
     private void TraverseBackward(Node? node, List<int> values)
     {
         // TODO Problem 3
+
+        if (node is not null)
+        {
+            //right subtree
+            TraverseBackward(node.Right, values);
+
+            // to add the current node value
+            values.Add(node.Data);
+
+            TraverseBackward(node.Left, values);
+        }
     }
 
     /// <summary>
